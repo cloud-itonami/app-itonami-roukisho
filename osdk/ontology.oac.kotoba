@@ -1,0 +1,103 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-roukisho
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.roukishoregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-roukisho")
+  (:iri-base "https://itonami.cloud/ns/roukisho-registry#")
+
+  (class :roukisho-registry/RoukishoOffice
+    (:extends [:kotoba/Resource])
+    (:implements [:roukisho-registry/DomainGovernedArtifact])
+    (:primary-key :roukisho-registry/entityId)
+    (:required [:roukisho-registry/entityId :roukisho-registry/officeCode :roukisho-registry/prefectureName :roukisho-registry/isActive :roukisho-registry/lastUpdated])
+    (:invariant "Every RoukishoOffice must be linked to exactly one LaborBureau; no orphan offices exist.")
+    (:meaning "governance"))
+
+  (class :roukisho-registry/LaborBureau
+    (:extends [:kotoba/Resource])
+    (:implements [:roukisho-registry/DomainGovernedArtifact])
+    (:primary-key :roukisho-registry/entityId)
+    (:required [:roukisho-registry/entityId :roukisho-registry/bureauCode :roukisho-registry/regionName :roukisho-registry/contactPhone :roukisho-registry/establishedDate])
+    (:invariant "A CustodyManifest's fileCount and totalBytes must match the source archive exactly at verification time.")
+    (:meaning "verification"))
+
+  (class :roukisho-registry/CommunicationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:roukisho-registry/DomainGovernedArtifact])
+    (:primary-key :roukisho-registry/entityId)
+    (:required [:roukisho-registry/entityId :roukisho-registry/channelType :roukisho-registry/subjectCategory :roukisho-registry/occurredAt :roukisho-registry/isResolved])
+    (:invariant "Every CommunicationRecord must be linked to exactly one RoukishoOffice that received it.")
+    (:meaning "audit"))
+
+  (class :roukisho-registry/CustodyManifest
+    (:extends [:kotoba/Resource])
+    (:implements [:roukisho-registry/DomainGovernedArtifact])
+    (:primary-key :roukisho-registry/entityId)
+    (:required [:roukisho-registry/entityId :roukisho-registry/sourceHash :roukisho-registry/fileCount :roukisho-registry/totalBytes :roukisho-registry/verifiedAt])
+    (:invariant "An ActorDescriptor must be covered by at least one CustodyManifest before deployment.")
+    (:meaning "deployment"))
+
+  (class :roukisho-registry/ActorDescriptor
+    (:extends [:kotoba/Resource])
+    (:implements [:roukisho-registry/DomainGovernedArtifact])
+    (:primary-key :roukisho-registry/entityId)
+    (:required [:roukisho-registry/entityId :roukisho-registry/actorId :roukisho-registry/runtimeVersion :roukisho-registry/isDeployed :roukisho-registry/deployedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Metadata descriptor for a WASM-based actor runtime used in the registry system."))
+
+  (relation :roukisho-registry/bureauOverseesOffice
+    (:from :roukisho-registry/LaborBureau)
+    (:to :roukisho-registry/RoukishoOffice)
+    (:foreign-key :roukisho-registry/entityId))
+
+  (relation :roukisho-registry/officeReceivesCommunication
+    (:from :roukisho-registry/RoukishoOffice)
+    (:to :roukisho-registry/CommunicationRecord)
+    (:foreign-key :roukisho-registry/entityId))
+
+  (relation :roukisho-registry/manifestCoversActor
+    (:from :roukisho-registry/CustodyManifest)
+    (:to :roukisho-registry/ActorDescriptor)
+    (:foreign-key :roukisho-registry/entityId))
+
+  (relation :roukisho-registry/actorProcessesCommunication
+    (:from :roukisho-registry/ActorDescriptor)
+    (:to :roukisho-registry/CommunicationRecord)
+    (:foreign-key :roukisho-registry/entityId))
+
+  (action :roukisho-registry/register-new-office
+    (:target :roukisho-registry/RoukishoOffice)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new Labor Standards Inspection Office in the directory."))
+
+  (action :roukisho-registry/log-communication
+    (:target :roukisho-registry/CommunicationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new communication event with a Roukisho office."))
+
+  (action :roukisho-registry/verify-custody
+    (:target :roukisho-registry/CustodyManifest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run byte-level verification against the source archive hash."))
+
+  (action :roukisho-registry/deploy-actor
+    (:target :roukisho-registry/ActorDescriptor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Deploy a new WASM actor instance to the registry runtime."))
+
+  (action :roukisho-registry/deactivate-office
+    (:target :roukisho-registry/RoukishoOffice)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a Roukisho office as no longer operational."))
+
+)
