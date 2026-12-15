@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-roukisho-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiRoukisho",
+  "ontologySha256": "22bafd5742cb991f5295dbe616b7e9a71340f0c3153f148bf6063fc4728ba94b",
+  "ontologyMetadataSha256": "bf8a2a2a05500ee323470cac54f2d597025f07bfbbe043b5e4360f11fd4c67fd",
+  "sdkTreeSha256": "d77e02c8dce55f9a639fe85e5a39ded04df82753f2f06860c6c6961954a8c5b5",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "8485ffe15a79643d844cdd4960b0e74550998d0a835032262099652e643e5e5c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f57a3d064bd44401e16decd3e7cddb5c19f5ae7ac26575256d44d0a54d806720"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0fbb1f14ee795f7fba89ba154b7cf2b5cc3bbadbcbffdadf7315e55b398f185d"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateOffice.ts",
+      "sha256": "aba870a9715c3ca17db01ddd827bceed59b8827fc7f43119cc6b1d8e0eadf9c3"
+    },
+    {
+      "path": "sdk/ontology/actions/deployActor.ts",
+      "sha256": "9ac996b0e267059c5efe8b158e67eb547d8485917ad05d950e5561f02ed67bc7"
+    },
+    {
+      "path": "sdk/ontology/actions/logCommunication.ts",
+      "sha256": "374e986e66c2efd287dc569f443220b617adb950cc3a170d09d61f36efed2ca9"
+    },
+    {
+      "path": "sdk/ontology/actions/registerNewOffice.ts",
+      "sha256": "12244db746c50fa7c39f2c09620d05b542cf55c2983689f6e9a11a467c1e44d1"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyCustody.ts",
+      "sha256": "ec4d31c7fe2667ad91999519247dbc597257ab773e4c550bffad02073315a466"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c3052a62e03ecde823e403eb184e0fb5d25dc314a8e841691471c8079cc4293d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c8d7ef7bc9ad05b0ecd06aeb24871fe616e5bf1f69692d19a01157dc24dbbce9"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorDescriptor.ts",
+      "sha256": "034771042b34c138d8c191e836da7cfed844dfbe0d967227db691e670a0e5a5c"
+    },
+    {
+      "path": "sdk/ontology/objects/CommunicationRecord.ts",
+      "sha256": "71fd8eb4d38591e632acd53524f9f34637a6ba3534343f5f8ca239d315393f1b"
+    },
+    {
+      "path": "sdk/ontology/objects/CustodyManifest.ts",
+      "sha256": "bfc3e62f69e4506bcf37ba3a2e9c647ce5e71acee93102ac11cbdf05a55ee3fd"
+    },
+    {
+      "path": "sdk/ontology/objects/LaborBureau.ts",
+      "sha256": "7de2c2c483137d1b36b86e8371469593f8603b087f088c673ed59aaf9bffbc5a"
+    },
+    {
+      "path": "sdk/ontology/objects/RoukishoOffice.ts",
+      "sha256": "724b1bec82d3b49fd2a1e6a889840912d168e6adbedd06c1a04e3ca2583074fa"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
