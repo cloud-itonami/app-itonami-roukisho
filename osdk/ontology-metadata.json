@@ -2,7 +2,7 @@
   "actionTypes": {
     "deactivate-office": {
       "apiName": "deactivate-office",
-      "description": "Mark a Roukisho office as no longer operational.",
+      "description": "Marks a Labor Standards Inspection Office as inactive in the registry.",
       "displayName": "Deactivate Office",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -127,6 +136,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "prefectureName": {
           "dataType": {
             "type": "string"
@@ -134,6 +152,15 @@
           "description": "",
           "displayName": "PrefectureName",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +187,7 @@
     },
     "deploy-actor": {
       "apiName": "deploy-actor",
-      "description": "Deploy a new WASM actor instance to the registry runtime.",
+      "description": "Initiates deployment of a WASM actor to the specified target environment and updates deployment status.",
       "displayName": "Deploy Actor",
       "operations": [
         {
@@ -178,6 +205,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -187,12 +223,21 @@
           "required": true,
           "typeClasses": []
         },
-        "deployedAt": {
+        "deploymentTarget": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DeploymentTarget",
+          "required": true,
+          "typeClasses": []
+        },
+        "deploymentTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "DeployedAt",
+          "displayName": "DeploymentTimestamp",
           "required": false,
           "typeClasses": []
         },
@@ -285,13 +330,22 @@
           "required": true,
           "typeClasses": []
         },
-        "runtimeVersion": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RuntimeVersion",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,7 +372,7 @@
     },
     "log-communication": {
       "apiName": "log-communication",
-      "description": "Record a new communication event with a Roukisho office.",
+      "description": "Records a new communication event associated with a Roukisho office.",
       "displayName": "Log Communication",
       "operations": [
         {
@@ -327,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "channelType": {
           "dataType": {
             "type": "string"
@@ -443,12 +506,30 @@
           "required": true,
           "typeClasses": []
         },
-        "subjectCategory": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SubjectCategory",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "subject": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Subject",
           "required": true,
           "typeClasses": []
         },
@@ -476,7 +557,7 @@
     },
     "register-new-office": {
       "apiName": "register-new-office",
-      "description": "Register a new Labor Standards Inspection Office in the directory.",
+      "description": "Registers a new Labor Standards Inspection Office in the registry with validated administrative codes.",
       "displayName": "Register New Office",
       "operations": [
         {
@@ -485,6 +566,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -601,6 +691,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "prefectureName": {
           "dataType": {
             "type": "string"
@@ -608,6 +707,15 @@
           "description": "",
           "displayName": "PrefectureName",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -634,7 +742,7 @@
     },
     "verify-custody": {
       "apiName": "verify-custody",
-      "description": "Run byte-level verification against the source archive hash.",
+      "description": "Performs integrity verification of the custody manifest against source artifact digests.",
       "displayName": "Verify Custody",
       "operations": [
         {
@@ -643,6 +751,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -741,13 +858,31 @@
             }
           }
         },
-        "sourceHash": {
+        "manifestDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceHash",
+          "displayName": "ManifestDigest",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "totalBytes": {
@@ -793,117 +928,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-roukisho under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ActorDescriptor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,6 +1039,14 @@
       },
       "linkTypes": [
         {
+          "apiName": "managedOffices",
+          "cardinality": "MANY",
+          "displayName": "managedOffices",
+          "linkTypeRid": "ri.ActorDescriptor.actor-manages-office.RoukishoOffice",
+          "objectTypeApiName": "RoukishoOffice",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "coveringManifest",
           "cardinality": "ONE",
           "displayName": "coveringManifest",
@@ -919,21 +1054,13 @@
           "linkTypeRid": "ri.CustodyManifest.manifest-covers-actor.ActorDescriptor",
           "objectTypeApiName": "CustodyManifest",
           "status": "ACTIVE"
-        },
-        {
-          "apiName": "processedCommunications",
-          "cardinality": "MANY",
-          "displayName": "processedCommunications",
-          "linkTypeRid": "ri.ActorDescriptor.actor-processes-communication.CommunicationRecord",
-          "objectTypeApiName": "CommunicationRecord",
-          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "ActorDescriptor",
         "datasources": [],
-        "description": "Metadata descriptor for a WASM-based actor runtime used in the registry system.",
+        "description": "Metadata describing a deployed WASM actor instance responsible for managing registry operations.",
         "displayName": "Actor Descriptor",
         "icon": {
           "color": "#2D72D2",
@@ -955,6 +1082,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ActorDescriptor.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -967,12 +1106,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deployedAt": {
+          "deploymentTarget": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DeploymentTarget",
+            "rid": "ri.ActorDescriptor.deploymentTarget",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deploymentTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DeployedAt",
-            "rid": "ri.ActorDescriptor.deployedAt",
+            "displayName": "DeploymentTimestamp",
+            "rid": "ri.ActorDescriptor.deploymentTimestamp",
             "status": {
               "type": "active"
             },
@@ -1039,12 +1190,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runtimeVersion": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuntimeVersion",
-            "rid": "ri.ActorDescriptor.runtimeVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ActorDescriptor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ActorDescriptor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1085,7 +1248,7 @@
     "CommunicationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1094,21 +1257,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "receivingOffice",
+          "apiName": "associatedOffice",
           "cardinality": "ONE",
-          "displayName": "receivingOffice",
+          "displayName": "associatedOffice",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RoukishoOffice.office-receives-communication.CommunicationRecord",
+          "linkTypeRid": "ri.RoukishoOffice.office-has-communication.CommunicationRecord",
           "objectTypeApiName": "RoukishoOffice",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "processingActor",
-          "cardinality": "ONE",
-          "displayName": "processingActor",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ActorDescriptor.actor-processes-communication.CommunicationRecord",
-          "objectTypeApiName": "ActorDescriptor",
           "status": "ACTIVE"
         }
       ],
@@ -1116,7 +1270,7 @@
         "aliases": [],
         "apiName": "CommunicationRecord",
         "datasources": [],
-        "description": "A record of communication between the public and a Roukisho office via phone, FAX, mail, or in-person visit.",
+        "description": "A record of communication between a Roukisho office and external parties via phone, FAX, mail, or in-person visits.",
         "displayName": "Communication Record",
         "icon": {
           "color": "#2D72D2",
@@ -1126,6 +1280,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CommunicationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "channelType": {
             "dataType": {
               "type": "string"
@@ -1222,12 +1388,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "subjectCategory": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SubjectCategory",
-            "rid": "ri.CommunicationRecord.subjectCategory",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CommunicationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CommunicationRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "subject": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Subject",
+            "rid": "ri.CommunicationRecord.subject",
             "status": {
               "type": "active"
             },
@@ -1268,7 +1458,7 @@
     "CustodyManifest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1289,7 +1479,7 @@
         "aliases": [],
         "apiName": "CustodyManifest",
         "datasources": [],
-        "description": "A manifest documenting the byte-level custody and provenance of archived files.",
+        "description": "A manifest documenting the custody chain and integrity verification of preserved repository artifacts.",
         "displayName": "Custody Manifest",
         "icon": {
           "color": "#2D72D2",
@@ -1299,6 +1489,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CustodyManifest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1371,12 +1573,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceHash": {
+          "manifestDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceHash",
-            "rid": "ri.CustodyManifest.sourceHash",
+            "displayName": "ManifestDigest",
+            "rid": "ri.CustodyManifest.manifestDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CustodyManifest.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CustodyManifest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1441,7 +1667,7 @@
     "LaborBureau": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1462,7 +1688,7 @@
         "aliases": [],
         "apiName": "LaborBureau",
         "datasources": [],
-        "description": "A prefectural Labor Bureau (roudoukyoku) that oversees multiple Roukisho offices.",
+        "description": "A regional Labor Bureau (Rodo Kyoku) serving as an intermediate administrative layer between the Ministry and local inspection offices.",
         "displayName": "Labor Bureau",
         "icon": {
           "color": "#2D72D2",
@@ -1484,12 +1710,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "contactPhone": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContactPhone",
-            "rid": "ri.LaborBureau.contactPhone",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LaborBureau.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1568,12 +1794,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LaborBureau.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "regionName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "RegionName",
             "rid": "ri.LaborBureau.regionName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LaborBureau.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "supervisoryLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SupervisoryLevel",
+            "rid": "ri.LaborBureau.supervisoryLevel",
             "status": {
               "type": "active"
             },
@@ -1614,7 +1876,7 @@
     "RoukishoOffice": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1632,11 +1894,38 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "receivedCommunications",
+          "apiName": "communicationRecords",
           "cardinality": "MANY",
-          "displayName": "receivedCommunications",
-          "linkTypeRid": "ri.RoukishoOffice.office-receives-communication.CommunicationRecord",
+          "displayName": "communicationRecords",
+          "linkTypeRid": "ri.RoukishoOffice.office-has-communication.CommunicationRecord",
           "objectTypeApiName": "CommunicationRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "managingActor",
+          "cardinality": "ONE",
+          "displayName": "managingActor",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ActorDescriptor.actor-manages-office.RoukishoOffice",
+          "objectTypeApiName": "ActorDescriptor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.roukisho-registry-to-repository-anchor.RoukishoOffice",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.roukisho-registry-to-canonical-parent.RoukishoOffice",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1644,8 +1933,8 @@
         "aliases": [],
         "apiName": "RoukishoOffice",
         "datasources": [],
-        "description": "A Labor Standards Inspection Office (roukisho) within the hierarchical directory structure.",
-        "displayName": "Roukisho Office",
+        "description": "A local Labor Standards Inspection Office (Roukisho) within the hierarchical directory of the Ministry of Health, Labour and Welfare.",
+        "displayName": "Labor Standards Inspection Office",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1654,6 +1943,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RoukishoOffice.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1750,12 +2051,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RoukishoOffice.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "prefectureName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "PrefectureName",
             "rid": "ri.RoukishoOffice.prefectureName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RoukishoOffice.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1792,54 +2117,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "roukishoRegistryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "roukishoRegistryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.roukisho-registry-to-repository-anchor.RoukishoOffice",
+          "objectTypeApiName": "RoukishoOffice",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "roukishoRegistryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "roukishoRegistryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.roukisho-registry-to-canonical-parent.RoukishoOffice",
+          "objectTypeApiName": "RoukishoOffice",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiRoukisho",
-    "description": "Ontology for tracking the hierarchical directory of Labor Standards Inspection Offices and their communication records with the public.",
+    "description": "Ontology for tracking Labor Standards Inspection Offices (Roukisho) across the hierarchical structure of the Ministry of Health, Labour and Welfare, including actor deployments, custody manifests, and",
     "displayName": "Roukisho Registry Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-roukisho-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

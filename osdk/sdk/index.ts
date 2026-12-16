@@ -14,7 +14,9 @@ export {
   ActorDescriptor,
   CommunicationRecord,
   CustodyManifest,
+  RepositoryAnchor,
   LaborBureau,
+  SekaiShushuDomain,
   RoukishoOffice,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

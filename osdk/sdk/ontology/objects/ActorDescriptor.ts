@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { RoukishoOffice } from './RoukishoOffice.js';
 import type { CustodyManifest } from './CustodyManifest.js';
-import type { CommunicationRecord } from './CommunicationRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,20 +19,23 @@ import type {
 export namespace ActorDescriptor {
   export type PropertyKeys =
     | 'actorId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deployedAt'
+    | 'deploymentTarget'
+    | 'deploymentTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isDeployed'
-    | 'runtimeVersion'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly coveringManifest: $SingleLinkAccessor<CustodyManifest>;
-    readonly processedCommunications: CommunicationRecord.ObjectSet;
+    readonly managedOffices: RoukishoOffice.ObjectSet;
   }
 
   export interface Props {
@@ -45,15 +48,27 @@ export namespace ActorDescriptor {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DeployedAt'
+     *   display name: 'DeploymentTarget'
      */
-    readonly deployedAt: $PropType['timestamp'] | undefined;
+    readonly deploymentTarget: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeploymentTimestamp'
+     */
+    readonly deploymentTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +102,15 @@ export namespace ActorDescriptor {
     /**
      *   property status: active
      *
-     *   display name: 'RuntimeVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly runtimeVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +153,7 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
     strictProps: ActorDescriptor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ActorDescriptor';
-    description: 'Metadata descriptor for a WASM-based actor runtime used in the registry system.';
+    description: 'Metadata describing a deployed WASM actor instance responsible for managing registry operations.';
     displayName: 'Actor Descriptor';
     icon: {
       type: 'blueprint';
@@ -141,14 +162,14 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       coveringManifest: $ObjectMetadata.Link<CustodyManifest, false>;
-      processedCommunications: $ObjectMetadata.Link<CommunicationRecord, true>;
+      managedOffices: $ObjectMetadata.Link<RoukishoOffice, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -163,15 +184,27 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DeployedAt'
+       *   display name: 'DeploymentTarget'
        */
-      deployedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      deploymentTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeploymentTimestamp'
+       */
+      deploymentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +238,15 @@ export interface ActorDescriptor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RuntimeVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      runtimeVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

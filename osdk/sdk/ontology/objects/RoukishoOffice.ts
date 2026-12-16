@@ -3,6 +3,9 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { LaborBureau } from './LaborBureau.js';
 import type { CommunicationRecord } from './CommunicationRecord.js';
+import type { ActorDescriptor } from './ActorDescriptor.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +21,7 @@ import type {
 
 export namespace RoukishoOffice {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -26,16 +30,27 @@ export namespace RoukishoOffice {
     | 'isActive'
     | 'lastUpdated'
     | 'officeCode'
+    | 'ontologyVerificationState'
     | 'prefectureName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly communicationRecords: CommunicationRecord.ObjectSet;
+    readonly managingActor: $SingleLinkAccessor<ActorDescriptor>;
     readonly overseeingBureau: $SingleLinkAccessor<LaborBureau>;
-    readonly receivedCommunications: CommunicationRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +102,21 @@ export namespace RoukishoOffice {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PrefectureName'
      */
     readonly prefectureName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,8 +159,8 @@ export interface RoukishoOffice extends $ObjectTypeDefinition {
     strictProps: RoukishoOffice.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RoukishoOffice';
-    description: 'A Labor Standards Inspection Office (roukisho) within the hierarchical directory structure.';
-    displayName: 'Roukisho Office';
+    description: 'A local Labor Standards Inspection Office (Roukisho) within the hierarchical directory of the Ministry of Health, Labour and Welfare.';
+    displayName: 'Labor Standards Inspection Office';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,19 +168,28 @@ export interface RoukishoOffice extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      communicationRecords: $ObjectMetadata.Link<CommunicationRecord, true>;
+      managingActor: $ObjectMetadata.Link<ActorDescriptor, false>;
       overseeingBureau: $ObjectMetadata.Link<LaborBureau, false>;
-      receivedCommunications: $ObjectMetadata.Link<CommunicationRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +241,21 @@ export interface RoukishoOffice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PrefectureName'
        */
       prefectureName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

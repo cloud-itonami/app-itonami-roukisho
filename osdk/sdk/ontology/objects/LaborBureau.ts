@@ -18,14 +18,17 @@ import type {
 export namespace LaborBureau {
   export type PropertyKeys =
     | 'bureauCode'
-    | 'contactPhone'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'establishedDate'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'regionName'
+    | 'repositoryAnchorId'
+    | 'supervisoryLevel'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -43,9 +46,9 @@ export namespace LaborBureau {
     /**
      *   property status: active
      *
-     *   display name: 'ContactPhone'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contactPhone: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +88,27 @@ export namespace LaborBureau {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RegionName'
      */
     readonly regionName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SupervisoryLevel'
+     */
+    readonly supervisoryLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface LaborBureau extends $ObjectTypeDefinition {
     strictProps: LaborBureau.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LaborBureau';
-    description: 'A prefectural Labor Bureau (roudoukyoku) that oversees multiple Roukisho offices.';
+    description: 'A regional Labor Bureau (Rodo Kyoku) serving as an intermediate administrative layer between the Ministry and local inspection offices.';
     displayName: 'Labor Bureau';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface LaborBureau extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       overseenOffices: $ObjectMetadata.Link<RoukishoOffice, true>;
@@ -160,9 +181,9 @@ export interface LaborBureau extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContactPhone'
+       *   display name: 'CanonicalTargetId'
        */
-      contactPhone: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +223,27 @@ export interface LaborBureau extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RegionName'
        */
       regionName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SupervisoryLevel'
+       */
+      supervisoryLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

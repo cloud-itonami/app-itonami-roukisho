@@ -17,14 +17,26 @@ export namespace deployActor {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    deployedAt: {
-      displayName: 'DeployedAt';
+    deploymentTarget: {
+      displayName: 'DeploymentTarget';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    deploymentTimestamp: {
+      displayName: 'DeploymentTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -59,10 +71,16 @@ export namespace deployActor {
       nullable: false;
       type: 'boolean';
     };
-    runtimeVersion: {
-      displayName: 'RuntimeVersion';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,14 +98,18 @@ export namespace deployActor {
   };
 
   /**
-   * Deploy a new WASM actor instance to the registry runtime.
+   * Initiates deployment of a WASM actor to the specified target environment and updates deployment status.
    */
   export interface Params {
     readonly actorId: ActionParam.PrimitiveType<'string'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deployedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly deploymentTarget: ActionParam.PrimitiveType<'string'>;
+
+    readonly deploymentTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,7 +121,9 @@ export namespace deployActor {
 
     readonly isDeployed: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly runtimeVersion: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace deployActor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Deploy a new WASM actor instance to the registry runtime.
+     * Initiates deployment of a WASM actor to the specified target environment and updates deployment status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deployActor.Params,
@@ -124,28 +148,31 @@ export namespace deployActor {
 }
 
 /**
- * Deploy a new WASM actor instance to the registry runtime.
+ * Initiates deployment of a WASM actor to the specified target environment and updates deployment status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} actorId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [deployedAt]
+ * @param {ActionParam.PrimitiveType<"string">} deploymentTarget
+ * @param {ActionParam.PrimitiveType<"timestamp">} [deploymentTimestamp]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isDeployed
- * @param {ActionParam.PrimitiveType<"string">} runtimeVersion
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deployActor extends ActionDefinition<deployActor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deployActor';
-    description: 'Deploy a new WASM actor instance to the registry runtime.';
+    description: 'Initiates deployment of a WASM actor to the specified target environment and updates deployment status.';
     displayName: 'Deploy Actor';
     modifiedEntities: {
       ActorDescriptor: {

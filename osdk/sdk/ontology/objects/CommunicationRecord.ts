@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RoukishoOffice } from './RoukishoOffice.js';
-import type { ActorDescriptor } from './ActorDescriptor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +17,7 @@ import type {
 
 export namespace CommunicationRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'channelType'
     | 'createdAt'
     | 'egressPermitted'
@@ -26,16 +26,23 @@ export namespace CommunicationRecord {
     | 'governanceStatus'
     | 'isResolved'
     | 'occurredAt'
-    | 'subjectCategory'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'subject'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly processingActor: $SingleLinkAccessor<ActorDescriptor>;
-    readonly receivingOffice: $SingleLinkAccessor<RoukishoOffice>;
+    readonly associatedOffice: $SingleLinkAccessor<RoukishoOffice>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +94,21 @@ export namespace CommunicationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'SubjectCategory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly subjectCategory: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Subject'
+     */
+    readonly subject: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +151,7 @@ export interface CommunicationRecord extends $ObjectTypeDefinition {
     strictProps: CommunicationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CommunicationRecord';
-    description: 'A record of communication between the public and a Roukisho office via phone, FAX, mail, or in-person visit.';
+    description: 'A record of communication between a Roukisho office and external parties via phone, FAX, mail, or in-person visits.';
     displayName: 'Communication Record';
     icon: {
       type: 'blueprint';
@@ -141,19 +160,24 @@ export interface CommunicationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processingActor: $ObjectMetadata.Link<ActorDescriptor, false>;
-      receivingOffice: $ObjectMetadata.Link<RoukishoOffice, false>;
+      associatedOffice: $ObjectMetadata.Link<RoukishoOffice, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +229,21 @@ export interface CommunicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SubjectCategory'
+       *   display name: 'OntologyVerificationState'
        */
-      subjectCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Subject'
+       */
+      subject: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

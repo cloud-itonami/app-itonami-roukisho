@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyCustody {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,10 +53,22 @@ export namespace verifyCustody {
       nullable: false;
       type: 'string';
     };
-    sourceHash: {
-      displayName: 'SourceHash';
+    manifestDigest: {
+      displayName: 'ManifestDigest';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     totalBytes: {
@@ -80,9 +98,11 @@ export namespace verifyCustody {
   };
 
   /**
-   * Run byte-level verification against the source archive hash.
+   * Performs integrity verification of the custody manifest against source artifact digests.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -95,7 +115,11 @@ export namespace verifyCustody {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceHash: ActionParam.PrimitiveType<'string'>;
+    readonly manifestDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly totalBytes: ActionParam.PrimitiveType<'integer'>;
 
@@ -109,7 +133,7 @@ export namespace verifyCustody {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run byte-level verification against the source archive hash.
+     * Performs integrity verification of the custody manifest against source artifact digests.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyCustody.Params,
@@ -124,19 +148,22 @@ export namespace verifyCustody {
 }
 
 /**
- * Run byte-level verification against the source archive hash.
+ * Performs integrity verification of the custody manifest against source artifact digests.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"integer">} fileCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} sourceHash
+ * @param {ActionParam.PrimitiveType<"string">} manifestDigest
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} totalBytes
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace verifyCustody {
 export interface verifyCustody extends ActionDefinition<verifyCustody.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyCustody';
-    description: 'Run byte-level verification against the source archive hash.';
+    description: 'Performs integrity verification of the custody manifest against source artifact digests.';
     displayName: 'Verify Custody';
     modifiedEntities: {
       CustodyManifest: {
