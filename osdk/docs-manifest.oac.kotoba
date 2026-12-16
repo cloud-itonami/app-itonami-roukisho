@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-roukisho
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.roukishoregistry.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-roukisho")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 9673)
+    (:md/sha256 "58141dce8b89ba1412cf9776f2bcab701300f8d11c56091ed0524bc3028dfd0f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 12815)
+    (:md/sha256 "83ae2494f1529ebbd36068bba192c00626bde4bf60eef61d4ac4dd17887bb6a6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/oracle-cljs-release-20261117.md")
+    (:md/role :doc)
+    (:md/bytes 1274)
+    (:md/sha256 "4b5ed5bb51f2d462c35fb633abc4eedc6a1d1b27bc21bce5534c16768e374d43"))
+
+)

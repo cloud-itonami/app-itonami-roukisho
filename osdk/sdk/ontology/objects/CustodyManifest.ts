@@ -17,13 +17,16 @@ import type {
 
 export namespace CustodyManifest {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'fileCount'
     | 'governanceStatus'
-    | 'sourceHash'
+    | 'manifestDigest'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'totalBytes'
     | 'updatedAt'
     | 'validationDigest'
@@ -34,6 +37,12 @@ export namespace CustodyManifest {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +82,21 @@ export namespace CustodyManifest {
     /**
      *   property status: active
      *
-     *   display name: 'SourceHash'
+     *   display name: 'ManifestDigest'
      */
-    readonly sourceHash: $PropType['string'] | undefined;
+    readonly manifestDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface CustodyManifest extends $ObjectTypeDefinition {
     strictProps: CustodyManifest.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CustodyManifest';
-    description: 'A manifest documenting the byte-level custody and provenance of archived files.';
+    description: 'A manifest documenting the custody chain and integrity verification of preserved repository artifacts.';
     displayName: 'Custody Manifest';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface CustodyManifest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       coveredActors: $ObjectMetadata.Link<ActorDescriptor, true>;
@@ -151,6 +172,12 @@ export interface CustodyManifest extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +217,21 @@ export interface CustodyManifest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceHash'
+       *   display name: 'ManifestDigest'
        */
-      sourceHash: $PropertyDef<'string', 'nullable', 'single'>;
+      manifestDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

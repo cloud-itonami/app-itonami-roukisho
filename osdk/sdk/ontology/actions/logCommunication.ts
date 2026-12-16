@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace logCommunication {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     channelType: {
       displayName: 'ChannelType';
       multiplicity: false;
@@ -59,8 +65,20 @@ export namespace logCommunication {
       nullable: false;
       type: 'timestamp';
     };
-    subjectCategory: {
-      displayName: 'SubjectCategory';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    subject: {
+      displayName: 'Subject';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,9 +98,11 @@ export namespace logCommunication {
   };
 
   /**
-   * Record a new communication event with a Roukisho office.
+   * Records a new communication event associated with a Roukisho office.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly channelType: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -99,7 +119,11 @@ export namespace logCommunication {
 
     readonly occurredAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly subjectCategory: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly subject: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace logCommunication {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a new communication event with a Roukisho office.
+     * Records a new communication event associated with a Roukisho office.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: logCommunication.Params,
@@ -124,12 +148,13 @@ export namespace logCommunication {
 }
 
 /**
- * Record a new communication event with a Roukisho office.
+ * Records a new communication event associated with a Roukisho office.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} channelType
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -138,14 +163,16 @@ export namespace logCommunication {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
  * @param {ActionParam.PrimitiveType<"timestamp">} occurredAt
- * @param {ActionParam.PrimitiveType<"string">} subjectCategory
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} subject
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface logCommunication extends ActionDefinition<logCommunication.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'logCommunication';
-    description: 'Record a new communication event with a Roukisho office.';
+    description: 'Records a new communication event associated with a Roukisho office.';
     displayName: 'Log Communication';
     modifiedEntities: {
       CommunicationRecord: {

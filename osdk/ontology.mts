@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,60 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-roukisho under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objRoukishoOffice = defineObject({
   apiName: "RoukishoOffice",
-  displayName: "Roukisho Office",
-  pluralDisplayName: "Roukisho Offices",
-  description: "A Labor Standards Inspection Office (roukisho) within the hierarchical directory structure.",
+  displayName: "Labor Standards Inspection Office",
+  pluralDisplayName: "Labor Standards Inspection Offices",
+  description: "A local Labor Standards Inspection Office (Roukisho) within the hierarchical directory of the Ministry of Health, Labour and Welfare.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -94,10 +138,13 @@ export const objRoukishoOffice = defineObject({
     prefectureName: str(),
     isActive: bool(),
     lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,7 +154,7 @@ export const objLaborBureau = defineObject({
   apiName: "LaborBureau",
   displayName: "Labor Bureau",
   pluralDisplayName: "Labor Bureaus",
-  description: "A prefectural Labor Bureau (roudoukyoku) that oversees multiple Roukisho offices.",
+  description: "A regional Labor Bureau (Rodo Kyoku) serving as an intermediate administrative layer between the Ministry and local inspection offices.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -115,58 +162,15 @@ export const objLaborBureau = defineObject({
     entityId: str(),
     bureauCode: str(),
     regionName: str(),
-    contactPhone: str(),
+    supervisoryLevel: int(),
     establishedDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCommunicationRecord = defineObject({
-  apiName: "CommunicationRecord",
-  displayName: "Communication Record",
-  pluralDisplayName: "Communication Records",
-  description: "A record of communication between the public and a Roukisho office via phone, FAX, mail, or in-person visit.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    channelType: str(),
-    subjectCategory: str(),
-    occurredAt: ts(),
-    isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCustodyManifest = defineObject({
-  apiName: "CustodyManifest",
-  displayName: "Custody Manifest",
-  pluralDisplayName: "Custody Manifests",
-  description: "A manifest documenting the byte-level custody and provenance of archived files.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sourceHash: str(),
-    fileCount: int(),
-    totalBytes: int(),
-    verifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,20 +180,75 @@ export const objActorDescriptor = defineObject({
   apiName: "ActorDescriptor",
   displayName: "Actor Descriptor",
   pluralDisplayName: "Actor Descriptors",
-  description: "Metadata descriptor for a WASM-based actor runtime used in the registry system.",
+  description: "Metadata describing a deployed WASM actor instance responsible for managing registry operations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     actorId: str(),
-    runtimeVersion: str(),
+    deploymentTarget: str(),
     isDeployed: bool(),
-    deployedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    deploymentTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCustodyManifest = defineObject({
+  apiName: "CustodyManifest",
+  displayName: "Custody Manifest",
+  pluralDisplayName: "Custody Manifests",
+  description: "A manifest documenting the custody chain and integrity verification of preserved repository artifacts.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    manifestDigest: str(),
+    fileCount: int(),
+    totalBytes: int(),
+    verifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCommunicationRecord = defineObject({
+  apiName: "CommunicationRecord",
+  displayName: "Communication Record",
+  pluralDisplayName: "Communication Records",
+  description: "A record of communication between a Roukisho office and external parties via phone, FAX, mail, or in-person visits.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    channelType: str(),
+    subject: str(),
+    occurredAt: ts(),
+    isResolved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -218,23 +277,46 @@ export const linkBureauOverseesOffice = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkOfficeReceivesCommunication = defineLink({
-  apiName: "officeReceivesCommunication",
+export const linkOfficeHasCommunication = defineLink({
+  apiName: "officeHasCommunication",
   one: {
     object: objRoukishoOffice,
     metadata: {
-      apiName: "receivedCommunications",
-      displayName: "receivedCommunications",
-      pluralDisplayName: "receivedCommunications",
+      apiName: "communicationRecords",
+      displayName: "communicationRecords",
+      pluralDisplayName: "communicationRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objCommunicationRecord,
     metadata: {
-      apiName: "receivingOffice",
-      displayName: "receivingOffice",
-      pluralDisplayName: "receivingOffice",
+      apiName: "associatedOffice",
+      displayName: "associatedOffice",
+      pluralDisplayName: "associatedOffice",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkActorManagesOffice = defineLink({
+  apiName: "actorManagesOffice",
+  one: {
+    object: objActorDescriptor,
+    metadata: {
+      apiName: "managedOffices",
+      displayName: "managedOffices",
+      pluralDisplayName: "managedOffices",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRoukishoOffice,
+    metadata: {
+      apiName: "managingActor",
+      displayName: "managingActor",
+      pluralDisplayName: "managingActor",
       visibility: "NORMAL",
     },
   },
@@ -264,34 +346,57 @@ export const linkManifestCoversActor = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkActorProcessesCommunication = defineLink({
-  apiName: "actorProcessesCommunication",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "roukishoRegistryToRepositoryAnchor",
   one: {
-    object: objActorDescriptor,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "processedCommunications",
-      displayName: "processedCommunications",
-      pluralDisplayName: "processedCommunications",
+      apiName: "roukishoRegistryGovernedRecords",
+      displayName: "roukishoRegistryGovernedRecords",
+      pluralDisplayName: "roukishoRegistryGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCommunicationRecord,
+    object: objRoukishoOffice,
     metadata: {
-      apiName: "processingActor",
-      displayName: "processingActor",
-      pluralDisplayName: "processingActor",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "roukishoRegistryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "roukishoRegistryDomainItems",
+      displayName: "roukishoRegistryDomainItems",
+      pluralDisplayName: "roukishoRegistryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRoukishoOffice,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterNewOffice = defineCreateObjectAction({
   objectType: objRoukishoOffice,
   apiName: "register-new-office",
   displayName: "Register New Office",
-  description: "Register a new Labor Standards Inspection Office in the directory.",
+  description: "Registers a new Labor Standards Inspection Office in the registry with validated administrative codes.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -306,17 +411,17 @@ export const actionRegisterNewOffice = defineCreateObjectAction({
   },
 });
 
-export const actionLogCommunication = defineCreateObjectAction({
-  objectType: objCommunicationRecord,
-  apiName: "log-communication",
-  displayName: "Log Communication",
-  description: "Record a new communication event with a Roukisho office.",
+export const actionDeployActor = defineCreateObjectAction({
+  objectType: objActorDescriptor,
+  apiName: "deploy-actor",
+  displayName: "Deploy Actor",
+  description: "Initiates deployment of a WASM actor to the specified target environment and updates deployment status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    channelType: reqStr(),
-    subjectCategory: reqStr(),
-    occurredAt: reqTs(),
+    actorId: reqStr(),
+    deploymentTarget: reqStr(),
+    isDeployed: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -329,11 +434,11 @@ export const actionVerifyCustody = defineCreateObjectAction({
   objectType: objCustodyManifest,
   apiName: "verify-custody",
   displayName: "Verify Custody",
-  description: "Run byte-level verification against the source archive hash.",
+  description: "Performs integrity verification of the custody manifest against source artifact digests.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sourceHash: reqStr(),
+    manifestDigest: reqStr(),
     fileCount: reqInt(),
     totalBytes: reqInt(),
     egressPermitted: reqBool(),
@@ -344,17 +449,17 @@ export const actionVerifyCustody = defineCreateObjectAction({
   },
 });
 
-export const actionDeployActor = defineCreateObjectAction({
-  objectType: objActorDescriptor,
-  apiName: "deploy-actor",
-  displayName: "Deploy Actor",
-  description: "Deploy a new WASM actor instance to the registry runtime.",
+export const actionLogCommunication = defineCreateObjectAction({
+  objectType: objCommunicationRecord,
+  apiName: "log-communication",
+  displayName: "Log Communication",
+  description: "Records a new communication event associated with a Roukisho office.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    actorId: reqStr(),
-    runtimeVersion: reqStr(),
-    isDeployed: reqBool(),
+    channelType: reqStr(),
+    subject: reqStr(),
+    occurredAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -367,7 +472,7 @@ export const actionDeactivateOffice = defineCreateObjectAction({
   objectType: objRoukishoOffice,
   apiName: "deactivate-office",
   displayName: "Deactivate Office",
-  description: "Mark a Roukisho office as no longer operational.",
+  description: "Marks a Labor Standards Inspection Office as inactive in the registry.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
